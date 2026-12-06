@@ -2,7 +2,26 @@
 //  NITISH v2 — interactions. Content comes from js/data.js.
 // =============================================================
 (() => {
-  const D = window.PORTFOLIO;
+  // ---------- guardrails ----------
+  // 1. Don't run inside someone else's frame (clickjacking).
+  if (window.top !== window.self) {
+    try { window.top.location = window.self.location.href; } catch (_) { document.documentElement.innerHTML = ""; }
+    return;
+  }
+  // 2. Only allow safe link and image targets from the data file.
+  const safeUrl = (u) => {
+    if (!u || typeof u !== "string") return null;
+    if (/^(#|assets\/)/.test(u)) return u;
+    try { const x = new URL(u); return ["https:", "mailto:"].includes(x.protocol) ? x.href : null; } catch (_) { return null; }
+  };
+  const RAW = window.PORTFOLIO;
+  RAW.links.email = RAW.links.emailUser + "@" + RAW.links.emailDomain;
+  ["github", "agency", "whatsapp"].forEach((k) => (RAW.links[k] = safeUrl(RAW.links[k]) || "#"));
+  RAW.agency.url = safeUrl(RAW.agency.url) || "#";
+  RAW.projects.forEach((p) => ["live", "repo", "image"].forEach((k) => (p[k] = safeUrl(p[k]))));
+  // 3. Freeze content so nothing else on the page can rewrite it.
+  const deepFreeze = (o) => { Object.values(o).forEach((v) => v && typeof v === "object" && deepFreeze(v)); return Object.freeze(o); };
+  const D = deepFreeze(RAW);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

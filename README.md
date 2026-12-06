@@ -35,3 +35,6 @@ Colours, fonts, spacing and easing are CSS variables at the top of `css/style.cs
 
 ## Deploy
 Static site, no build. GitHub Pages: repo Settings → Pages → Deploy from branch `main`, folder `/ (root)`. Or import the repo into Vercel/Netlify with no build command.
+
+## Security
+See [SECURITY.md](SECURITY.md). Before pushing, you can run `bash scripts/guard.sh` (GitHub runs it on every push too).

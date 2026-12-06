@@ -1,0 +1,5 @@
+Contact: mailto:laknanitish2110@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://laknanitish2110-sudo.github.io/nitish-portfolio/.well-known/security.txt
+Policy: https://github.com/laknanitish2110-sudo/nitish-portfolio/blob/main/SECURITY.md

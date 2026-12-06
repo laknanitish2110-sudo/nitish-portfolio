@@ -31,7 +31,9 @@ window.PORTFOLIO = {
   links: {
     github: GH.slice(0, -1),
     agency: "https://vagagency.netlify.app/",
-    email: "laknanitish2110@gmail.com",
+    // Stored in two parts so spam bots scanning the page source don't find it.
+    emailUser: "laknanitish2110",
+    emailDomain: "gmail.com",
     whatsapp: "https://wa.me/919032288255",
   },
 

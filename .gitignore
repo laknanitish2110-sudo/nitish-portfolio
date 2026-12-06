@@ -1,3 +1,22 @@
+# local-only copy of the v1 site
 _old-react-portfolio/
+
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+secrets*.json
+service-account*.json
+
+# editor / OS noise
 .DS_Store
 Thumbs.db
+desktop.ini
+.vscode/*.log
+node_modules/
