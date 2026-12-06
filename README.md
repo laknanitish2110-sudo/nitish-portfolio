@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# Nitish Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interactive personal portfolio: plain HTML, CSS and JavaScript. No build step, no install.
 
-Currently, two official plugins are available:
+## Run it in VS Code
+1. Open this folder in VS Code (`code "E:\PORTFOLIO\NITISH PORTFOLIO"`).
+2. Install the recommended **Live Server** extension when VS Code asks.
+3. Right-click `index.html` → **Open with Live Server**. It reloads on every save.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+(Or just double-click `index.html`.)
 
-## React Compiler
+## Where things are
+| File | What to edit |
+|---|---|
+| `js/data.js` | **All content**: projects, agency, channels, skills, timeline, links |
+| `css/style.css` | Colours (top `:root` block), layout, animations |
+| `js/main.js` | Interactions: terminal, filters, tilt cards, chat demo, Ctrl+K palette, hero network |
+| `assets/images/` | Project images (add `image: "assets/images/x.jpg"` to a project) |
+| `_old-react-portfolio/` | Local copy of the v1 React version (not committed; v1 is in git history) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Add a project
+Copy one block inside `projects: [ ... ]` in `js/data.js`, change the fields, save. `category` is one of `ai`, `automation`, `fullstack`, `research`.
 
-## Expanding the Oxlint configuration
+## Interactive bits
+- Preloader, custom cursor, film grain, scroll progress bar, hide-on-scroll nav with text-scramble links.
+- Hero: a 3D constellation orb drawn on canvas. Every project is an orbiting node: drag to spin, click a node to open it.
+- About: a statement that lights up word by word as you scroll, plus a playable terminal (`help`, `projects`, `open sentinel`, `lab`, `sudo hire`).
+- Selected work: sticky panels that stack and dim as you scroll; generative line art where there's no photo.
+- Full index: every project and repo, with search, filters and a hover image that follows the cursor.
+- Agency: animated WhatsApp hiring-bot chat, services, process and pricing.
+- `Ctrl + K`: command palette to jump anywhere. Respects reduced-motion settings.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Design tokens
+Colours, fonts, spacing and easing are CSS variables at the top of `css/style.css` (palette "Signal": graphite `#08080a`, bone `#edebe6`, acid `#c8ff2e`, ember `#ff5a1f`).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deploy
+Static site, no build. GitHub Pages: repo Settings → Pages → Deploy from branch `main`, folder `/ (root)`. Or import the repo into Vercel/Netlify with no build command.

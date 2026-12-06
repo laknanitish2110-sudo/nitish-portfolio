@@ -1,37 +1,226 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Nitish — AI &amp; Software Builder</title>
-    <meta name="title" content="Nitish — AI &amp; Software Builder" />
-    <meta name="description" content="Portfolio of Nitish, an undergraduate AI and software builder creating AI systems, software products, automation workflows and experimental technology. Founder of VAG Agency." />
-    <meta name="theme-color" content="#050507" />
-    <meta name="robots" content="index, follow" />
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakna Nitish — AI & Software Builder</title>
+  <meta name="description" content="Lakna Nitish builds AI that remembers, automates and sells: Memory Layer, ARIA Hire Bot, Sentinel, SnapMark and VAG Agency." />
+  <meta property="og:title" content="Lakna Nitish — AI & Software Builder" />
+  <meta property="og:description" content="AI systems, WhatsApp automation, Memory Layer and VAG Agency." />
+  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2308080a'/><circle cx='50' cy='50' r='26' fill='none' stroke='%23c8ff2e' stroke-width='8'/><circle cx='50' cy='50' r='8' fill='%23ff5a1f'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="loading">
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nitish — AI &amp; Software Builder" />
-    <meta property="og:description" content="Undergraduate AI and software builder. Building AI automation platforms, full-stack systems, and products via VAG Agency." />
-    <meta property="og:image" content="/images/og-image.png" />
-    <meta property="og:url" content="https://marvelous-dango-6397bf.netlify.app/" />
+  <!-- preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-count mono"><span id="loadNum">000</span></div>
+    <div class="loader-bar"><i id="loadBar"></i></div>
+    <div class="loader-word mono">initialising memory</div>
+  </div>
 
-    <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nitish — AI &amp; Software Builder" />
-    <meta name="twitter:description" content="Undergraduate AI and software builder. Building AI automation platforms, full-stack systems, and products via VAG Agency." />
-    <meta name="twitter:image" content="/images/og-image.png" />
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em id="cursorLabel"></em></span></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="hover-preview" id="hoverPreview" aria-hidden="true"></div>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#050507] text-[#F3F3F6] font-sans antialiased selection:bg-[#00F0FF] selection:text-black overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Back to top">
+      <span class="logo-mark"></span><span class="mono">LN<span class="slash">/</span>26</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work" data-scramble>Work</a>
+      <a href="#index" data-scramble>Index</a>
+      <a href="#agency" data-scramble>Agency</a>
+      <a href="#studio" data-scramble>Studio</a>
+      <a href="#contact" data-scramble>Contact</a>
+    </nav>
+    <div class="nav-right">
+      <span class="clock mono" id="clock" title="India time">IST --:--</span>
+      <button class="kbd-btn" id="openPalette" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas id="orb" aria-label="Interactive constellation of projects — click a node to open it"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow mono"><span class="pulse"></span>Available for builds & automation</p>
+        <h1 class="hero-name" aria-label="Lakna Nitish">
+          <span class="row" data-split id="firstName"></span>
+          <span class="row outline" data-split id="lastName"></span>
+        </h1>
+        <p class="hero-intro"><em class="serif" id="intro"></em></p>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-acid magnetic" data-cursor="Go"><span>See the work</span><b>↓</b></a>
+          <a id="ctaAgency" class="btn btn-line magnetic" target="_blank" rel="noopener"><span>VAG Agency</span><b>↗</b></a>
+        </div>
+      </div>
+      <aside class="hero-side mono" aria-label="Status">
+        <div><small>NOW BUILDING</small><p id="nowBuilding">&nbsp;</p></div>
+        <div><small>ORB</small><p>drag to spin · click a node</p></div>
+      </aside>
+      <div class="hero-stats" id="stats"></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="label mono">(01) — Who</div>
+      <p class="statement" id="statement"></p>
+      <dl class="facts" id="facts"></dl>
+      <div class="terminal reveal" id="terminal">
+        <div class="term-bar mono"><i></i><i></i><i></i><span>nitish@portfolio ~ try: help · projects · open sentinel · sudo hire</span></div>
+        <div class="term-body mono" id="termBody" aria-live="polite"></div>
+        <label class="term-input mono"><span class="prompt">➜</span><input id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal command" /></label>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK (sticky stack) -->
+    <section class="section work" id="work">
+      <div class="section-top">
+        <div class="label mono">(02) — Selected work</div>
+        <h2 class="display">Things that<br /><em class="serif">actually ship.</em></h2>
+      </div>
+      <div class="stack" id="stack"></div>
+    </section>
+
+    <!-- INDEX -->
+    <section class="section" id="index">
+      <div class="section-top split">
+        <div>
+          <div class="label mono">(03) — Full index</div>
+          <h2 class="display">Every build.<br /><em class="serif">Every repo.</em></h2>
+        </div>
+        <div class="index-tools">
+          <label class="search mono"><span>⌕</span><input id="search" placeholder="search projects, stack…" aria-label="Search projects" /></label>
+          <div class="filters" id="filters" role="tablist" aria-label="Filter by type">
+            <button class="chip on" data-f="all">All</button>
+            <button class="chip" data-f="ai">AI</button>
+            <button class="chip" data-f="automation">Automation</button>
+            <button class="chip" data-f="fullstack">Full-stack</button>
+            <button class="chip" data-f="research">Research</button>
+            <button class="chip" data-f="web">Web</button>
+          </div>
+        </div>
+      </div>
+      <div class="index-head mono" aria-hidden="true"><span>#</span><span>Project</span><span>Type</span><span>Stack</span><span>Status</span><span>Year</span></div>
+      <ul class="index" id="indexList"></ul>
+      <p class="empty mono" id="emptyState" hidden>No match. Try “whatsapp”, “python” or “agents”.</p>
+    </section>
+
+    <!-- AGENCY -->
+    <section class="section agency" id="agency">
+      <div class="label mono">(04) — The agency</div>
+      <div class="agency-grid">
+        <div class="agency-copy">
+          <h2 class="display sm" id="agencyHeadline"></h2>
+          <p class="lead" id="agencyPitch"></p>
+          <ol class="services" id="services"></ol>
+          <div class="steps mono" id="steps"></div>
+          <div class="pricing" id="pricing"></div>
+          <a id="agencyLink" class="btn btn-wa magnetic" target="_blank" rel="noopener"><span>Visit vagagency.netlify.app</span><b>↗</b></a>
+        </div>
+        <div class="phone-wrap">
+          <div class="phone" aria-label="Demo of a WhatsApp hiring bot conversation">
+            <div class="phone-top"><span class="avatar">V</span><div><b>ARIA · VAG Agency</b><small id="chatStatus">online</small></div></div>
+            <div class="chat" id="chat"></div>
+            <div class="phone-input"><span>Message</span><span class="send">➤</span></div>
+          </div>
+          <div class="agency-stats" id="agencyStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINS + JOURNEY -->
+    <section class="section" id="journey">
+      <div class="section-top">
+        <div class="label mono">(05) — Wins & journey</div>
+        <h2 class="display">From resume builders<br /><em class="serif">to production AI.</em></h2>
+      </div>
+      <div class="journey">
+        <div class="wins" id="wins"></div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="section" id="studio">
+      <div class="section-top split">
+        <div>
+          <div class="label mono">(06) — Story studio</div>
+          <h2 class="display">Every frame<br /><em class="serif">drawn in code.</em></h2>
+        </div>
+        <p class="lead narrow">I run YouTube channels where the animation is programmed, not drawn: three.js worlds, canvas characters, synthesized music and sound.</p>
+      </div>
+      <div class="channels" id="channels"></div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section" id="skills">
+      <div class="label mono">(07) — Stack</div>
+      <div class="skills" id="skillGroups"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="label mono">(08) — Contact</div>
+      <h2 class="mega"><span data-split>LET'S</span> <span class="outline" data-split>BUILD</span></h2>
+      <p class="lead">Automation, AI agents, WhatsApp bots or a whole product. Tell me what you need.</p>
+      <div class="contact-row">
+        <a id="mailBtn" class="orb-btn magnetic" data-cursor="Write"><span>Email<br />me</span></a>
+        <ul class="contact-links mono">
+          <li><button id="copyMail" class="link-btn">Copy email <span id="mailText"></span></button></li>
+          <li><a id="waBtn" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+          <li><a id="ghBtn" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a id="agBtn" target="_blank" rel="noopener">VAG Agency ↗</a></li>
+        </ul>
+      </div>
+      <footer class="mono">
+        <span>© <span id="year"></span> Lakna Nitish</span>
+        <span>Hand-built · no frameworks · v2</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal-x" id="modalClose" aria-label="Close">×</button>
+      <div class="m-visual" id="mVisual"></div>
+      <div class="m-body">
+        <p class="mono m-kicker" id="mKicker"></p>
+        <h3 id="mTitle"></h3>
+        <p id="mSummary"></p>
+        <ul id="mDetails"></ul>
+        <div class="tags" id="mStack"></div>
+        <div class="modal-links" id="mLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="palette" id="palette" aria-hidden="true">
+    <div class="palette-card" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input id="paletteInput" placeholder="Jump to a section, project or link…" autocomplete="off" aria-label="Search commands" />
+      <ul id="paletteList" role="listbox"></ul>
+      <div class="palette-foot mono">↑↓ move · Enter open · Esc close</div>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>
