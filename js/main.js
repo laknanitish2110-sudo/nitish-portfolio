@@ -554,7 +554,7 @@
   });
 
   const clock = $("#clock");
-  const tickClock = () => (clock.textContent = "IST " + new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }));
+  const tickClock = () => (clock.textContent = "IST " + new Date().toLocaleTimeString("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }));
   tickClock(); setInterval(tickClock, 15000);
 
   (function typeNow() {
@@ -617,7 +617,10 @@
   // =========================================================
   function boot() {
     document.body.classList.remove("loading");
-    $(".loader").classList.add("done");
+    const ld = $(".loader");
+    ld.classList.add("done");
+    // remove it after the exit animation even if the animation never runs (background tab)
+    setTimeout(() => ld.remove(), 1100);
     setTimeout(() => $$(".hero-name .row").forEach((r) => r.classList.add("in")), reduced ? 0 : 250);
     once.observe($("#stats"));
     once.observe($("#chat"));

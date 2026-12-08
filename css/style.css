@@ -48,7 +48,8 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-body.loading { overflow: hidden; }
+body.loading { overflow: hidden; animation: unlock 0s 5s forwards; }
+@keyframes unlock { to { overflow: auto; } }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 img { max-width: 100%; display: block; }
@@ -74,7 +75,9 @@ img { max-width: 100%; display: block; }
   display: grid; place-items: center; align-content: center; gap: 18px;
   transition: clip-path 1s var(--ease-io);
   clip-path: inset(0 0 0 0);
+  animation: loader-failsafe 0s 5s forwards; /* if JS fails, never block the page */
 }
+@keyframes loader-failsafe { to { visibility: hidden; pointer-events: none; } }
 .loader.done { clip-path: inset(0 0 100% 0); }
 .loader-count { font-size: clamp(4rem, 14vw, 10rem); font-weight: 600; color: var(--bone); line-height: 1; }
 .loader-bar { width: min(320px, 70vw); height: 2px; background: var(--line); }
